@@ -1,0 +1,9 @@
+# File Comparison Tool - Requirements
+
+# Web UI (Flask)
+Flask==3.0.0
+
+# Desktop UI (tkinter - included with Python)
+# No additional dependencies required for desktop version
+
+# Python 3.6+ is recommended

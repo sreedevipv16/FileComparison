@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Comparison Tool</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📄 File Comparison Tool</h1>
+            <p class="subtitle">Compare two files and visualize their differences</p>
+        </header>
+
+        <div class="upload-section">
+            <div class="file-upload-container">
+                <div class="file-upload-box">
+                    <label for="file1" class="file-label">
+                        <div class="file-icon">📁</div>
+                        <div class="file-info">
+                            <span class="file-name" id="file1-name">Choose File 1</span>
+                            <span class="file-hint">Click to browse or drag & drop</span>
+                        </div>
+                    </label>
+                    <input type="file" id="file1" name="file1" class="file-input" accept="*/*">
+                </div>
+
+                <div class="file-upload-box">
+                    <label for="file2" class="file-label">
+                        <div class="file-icon">📁</div>
+                        <div class="file-info">
+                            <span class="file-name" id="file2-name">Choose File 2</span>
+                            <span class="file-hint">Click to browse or drag & drop</span>
+                        </div>
+                    </label>
+                    <input type="file" id="file2" name="file2" class="file-input" accept="*/*">
+                </div>
+            </div>
+
+            <div class="controls">
+                <div class="mode-selection">
+                    <label>Comparison Mode:</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="mode" value="unified" checked>
+                            <span>Unified Diff</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="mode" value="context">
+                            <span>Context Diff</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="mode" value="side_by_side">
+                            <span>Side by Side</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button id="compare-btn" class="compare-btn">
+                    <span>🔍 Compare Files</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Comparing files...</p>
+        </div>
+
+        <div id="results" class="results hidden">
+            <div class="results-header">
+                <h2>Comparison Results</h2>
+                <div id="summary" class="summary"></div>
+            </div>
+
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="diff">Diff View</button>
+                <button class="tab-btn" data-tab="side-by-side">Side by Side</button>
+            </div>
+
+            <div class="tab-content">
+                <div id="diff-tab" class="tab-pane active">
+                    <div id="diff-content" class="diff-content"></div>
+                </div>
+
+                <div id="side-by-side-tab" class="tab-pane">
+                    <div class="side-by-side-container">
+                        <div class="side-panel">
+                            <div class="panel-header">File 1</div>
+                            <div id="file1-content" class="panel-content"></div>
+                        </div>
+                        <div class="side-panel">
+                            <div class="panel-header">File 2</div>
+                            <div id="file2-content" class="panel-content"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="error" class="error hidden"></div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
